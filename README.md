@@ -185,3 +185,17 @@ separate back-of-the-envelope scenario, not a result produced by the model.
 3. Replace the greedy collateral routine with a constrained optimiser.
 4. Add a replay API and event stream using synthetic messages.
 5. Add real screenshots of the dashboard after the walkthrough.
+
+---
+
+## Architecture & Repository Map
+
+```mermaid
+flowchart TD
+    root["SettleSight-settlement"]
+    root --> n0["data/ (3 files): Datasets"]
+    root --> n1["docs/ (2 files): Documentation"]
+    root --> n2["src/ (2 files): Core source"]
+    root --> n3[".github/ (1 files): GitHub Actions workflows"]
+    root --> ci[".github Workflows (CI)"]
+```
