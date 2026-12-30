@@ -125,15 +125,51 @@ header {background:radial-gradient(ellipse at 104% 10%,#136e82,transparent 54%),
 #queue,#audit,#liquidity {scroll-margin-top:18px}
 @media(max-width:900px){.settle-intro{grid-template-columns:1fr;gap:26px}.settle-intro h2{max-width:19ch}.settle-intro p{font-size:16px}}
 @media(max-width:580px){.settle-intro nav a{flex:1 1 auto;text-align:center}.runway{height:72px}.rl{max-width:48%}.top .sub{font-size:11px}.import{padding:12px}.kpis .k span{font-size:12px}}
+
+
+/* Product introduction and founder contact */
+.settle-intro {padding:clamp(26px,2.7vw,44px) 0;gap:clamp(24px,5vw,80px)}
+.settle-intro h2 {text-wrap:balance;margin:14px 0;line-height:1.03}
+.runway {height:72px}.runway .rl{top:49px}.runway .rl:last-child{text-align:right}@media(max-width:580px){.runway{height:98px}.runway .rl:last-child{max-width:70%}}
+.settle-intro em {display:block;font:italic 1.1em/1.06 Georgia,serif;letter-spacing:-.045em}
+.settle-intro p {margin:0;max-width:56ch;line-height:1.55}
+.settle-intro nav {margin-top:20px}
+.settle-intro nav a {border-radius:30px;display:flex;align-items:center;justify-content:center}
+.settle-intro aside {padding:clamp(20px,2vw,32px);box-shadow:0 24px 60px -40px #031221}
+.settle-intro ol {padding:0;counter-reset:walk;margin:10px 0 0}
+.settle-intro li {display:block;position:relative;padding:13px 0 13px 40px;margin:0;color:#e0f2ff;line-height:1.5;counter-increment:walk}
+.settle-intro li+li {border-top:1px solid #b4f4ff33}
+.settle-intro li:last-child {padding-bottom:0}
+.settle-intro li:before {content:counter(walk,decimal-leading-zero);position:absolute;left:0;top:16px;font:600 13px ui-monospace,monospace;color:#95ffe5}
+.settle-intro a:focus-visible {outline:3px solid white;outline-offset:3px}
+@media(max-width:900px){.settle-intro aside{font-size:14px}.settle-intro h2{max-width:none}.settle-intro li{padding-left:32px}.settle-intro nav a{font-size:13px;padding:12px 13px}}
+#founder {
+ --contact-accent: #1b5995;
+ border-radius:20px;
+ background:linear-gradient(110deg, color-mix(in srgb,var(--contact-accent) 7%,transparent),transparent 58%),#fff;
+ box-shadow:0 18px 55px -36px #14274247;
+}
+#founder .bio-label {color:var(--contact-accent);letter-spacing:.17em}
+#founder .bio-links {min-width:min(100%,300px)}
+#founder .bio-links a {gap:18px;line-height:1.55}
+#founder .bio-links a:hover {color:var(--contact-accent)}
+#founder .project-mail {display:inline-flex;align-items:center;gap:10px;min-height:42px;margin-top:14px;padding:8px 17px;border-radius:50px;font:600 14px/1.45 system-ui;letter-spacing:0;text-decoration:none;background:var(--contact-accent);color:#fff}
+#founder .project-mail:hover {filter:brightness(1.1);text-decoration:underline;text-underline-offset:3px}
+#founder .project-mail:focus-visible {outline:3px solid var(--contact-accent);outline-offset:4px}
+@media(max-width:610px){#founder .bio-links a{gap:8px}}
 </style></head><body>
 <header><div class="top"><h1>SettleSight</h1><div class="sub">T+1 settlement control tower · synthetic data · model <span class="num" id="mv"></span></div></div>
 <div class="settle-intro">
  <div><div class="desk-kicker">Settlement operations &nbsp; / &nbsp; Interactive demo</div>
- <h2>Which trades need attention <em>before cutoff?</em></h2>
- <p>SettleSight ranks securities trades by the chance that cash or securities won’t arrive on time. T+1 means settlement is due one business day after the trade. Select a trade to see why it was flagged and what to check next.</p>
+ <h2>Which trades could <em>miss cutoff?</em></h2>
+ <p>In T+1 settlement, cash and securities are due one business day after a trade. SettleSight flags trades at risk of missing that deadline and shows what to check first.</p>
  <nav><a href="#queue">Review trades ↓</a><a href="#liquidity">Explore cash scenarios</a></nav></div>
- <aside><strong>Walk through a settlement exception</strong>
- <ol><li>Choose <b>High</b> and select a trade. Compare the estimated risk with the amount at stake.</li><li>Read the factors behind the score and the suggested follow-up. A high score is a reason to investigate.</li><li>Compare cash scenarios, then open the <a href="#audit">audit trail</a> to see what the alert recorded.</li></ol></aside>
+ <aside><strong>Review a flagged trade</strong>
+ <ol>
+  <li>Filter by <b>High</b> and select a trade. Compare its risk score with the amount at stake.</li>
+  <li>Check the reasons behind the score and the suggested follow-up.</li>
+  <li>Compare cash scenarios and open the <a href="#audit">audit trail</a> to see what was recorded.</li>
+ </ol></aside>
  </div>
  <div class="desk-kicker">Demo timeline &nbsp; / &nbsp; Time to settlement cutoff</div>
  <div class="runway" id="runway" aria-label="Time to settlement cutoff"></div></header>
@@ -155,6 +191,7 @@ header {background:radial-gradient(ellipse at 104% 10%,#136e82,transparent 54%),
   <div><span class="bio-label">About the Founder</span>
     <h2 id="founder-name">Tabish Syed</h2>
     <div class="bio-title">AI Agent Architect<br />Founder of SettleSight</div>
+    <a class="project-mail" href="mailto:tabishsyed05@gmail.com?subject=SettleSight%20enquiry">Discuss settlement workflows <span aria-hidden="true">↗</span></a>
   </div>
   <div class="bio-links">
     <a href="tel:+917875012501"><b>Phone</b><span>+91 78750 12501</span></a>
